@@ -105,6 +105,7 @@ class TransactionRepository:
         ]
         stmt = pg_insert(Transaction).values(rows)
         stmt = stmt.on_conflict_do_nothing(index_elements=["account_id", "import_hash"])
-        result = self._db.execute(stmt)
+        # Count RETURNING rows: rowcount is -1 (unknown) for this statement.
+        inserted_ids = self._db.scalars(stmt.returning(Transaction.id)).all()
         self._db.commit()
-        return result.rowcount or 0
+        return len(inserted_ids)

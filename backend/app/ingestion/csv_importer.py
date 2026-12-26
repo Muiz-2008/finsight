@@ -25,6 +25,7 @@ import pandas as pd
 from sqlalchemy.orm import Session
 
 from app.ingestion.dedup import compute_import_hash
+from app.models.account import Account
 from app.models.category import Category
 from app.models.transaction import Transaction, TransactionType
 from app.repositories.transaction_repository import TransactionRepository
@@ -80,6 +81,10 @@ def import_transactions_csv(
     categories = db.query(Category).filter(Category.user_id == user_id).all()
     category_by_name = {c.name.strip().lower(): c.id for c in categories}
 
+    # Set explicitly: the bulk insert bypasses the ORM flush that would
+    # otherwise apply Transaction.currency's default.
+    currency = db.query(Account.currency).filter(Account.id == account_id).scalar()
+
     valid_transactions: list[Transaction] = []
 
     for row_number, row in enumerate(df.itertuples(index=False), start=2):  # +1 header, +1 1-index
@@ -124,6 +129,7 @@ def import_transactions_csv(
                 account_id=account_id,
                 category_id=category_id,
                 amount=amount,
+                currency=currency,
                 transaction_type=transaction_type,
                 description=description,
                 date=parsed_date,
