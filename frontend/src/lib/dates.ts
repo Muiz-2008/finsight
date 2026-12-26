@@ -1,5 +1,9 @@
+/** Formats the local calendar date. toISOString() converts to UTC first, which shifts the day. */
 function toIsoDate(d: Date): string {
-  return d.toISOString().slice(0, 10);
+  const year = String(d.getFullYear()).padStart(4, "0");
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 export function startOfMonth(d = new Date()): string {

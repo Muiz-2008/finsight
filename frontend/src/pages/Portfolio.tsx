@@ -11,6 +11,7 @@ import {
 } from "../api/endpoints";
 import type { TradeType } from "../types/api";
 import { ApiError } from "../api/client";
+import { today } from "../lib/dates";
 import { formatCurrency, formatNumber, formatSignedCurrency, signClass } from "../lib/format";
 import { LoadingState, ErrorState } from "../components/LoadingState";
 
@@ -30,7 +31,7 @@ function blankTrade(): TradeForm {
     quantity: "",
     price: "",
     fees: "0",
-    trade_date: new Date().toISOString().slice(0, 10),
+    trade_date: today(),
   };
 }
 

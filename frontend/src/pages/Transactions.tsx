@@ -12,6 +12,7 @@ import {
 } from "../api/endpoints";
 import type { Account, AccountType, Category, Transaction, TransactionType } from "../types/api";
 import { ApiError } from "../api/client";
+import { today } from "../lib/dates";
 import { formatCurrency, formatDate } from "../lib/format";
 import { LoadingState, ErrorState } from "../components/LoadingState";
 import { Pagination } from "../components/Pagination";
@@ -57,7 +58,7 @@ function blankForm(defaultAccount?: string): FormState {
     currency: "USD",
     transaction_type: "expense",
     description: "",
-    date: new Date().toISOString().slice(0, 10),
+    date: today(),
   };
 }
 
